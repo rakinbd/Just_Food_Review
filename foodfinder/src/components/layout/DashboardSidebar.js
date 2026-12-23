@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
@@ -9,6 +10,7 @@ import {
   Heart,
   LayoutGrid,
   LogOut,
+  Menu,
   PlusCircle,
   Settings,
   Star,
@@ -16,6 +18,7 @@ import {
   Users,
   User,
   Utensils,
+  X,
 } from "lucide-react";
 import ActionButton from "@/components/common/ActionButton";
 
@@ -36,8 +39,7 @@ function getIcon(label) {
   return LayoutGrid;
 }
 
-export default function DashboardSidebar({ title, links, user }) {
-  const pathname = usePathname();
+function SidebarContent({ title, links, user, pathname, onNavigate }) {
   const displayName = user?.name || title;
   const roleLabel =
     user?.role === "owner"
@@ -47,7 +49,7 @@ export default function DashboardSidebar({ title, links, user }) {
         : "Foodie Member";
 
   return (
-    <aside className="flex flex-col overflow-hidden rounded-3xl border border-orange-100 bg-white shadow-sm">
+    <div className="flex h-full flex-col overflow-hidden rounded-3xl border border-orange-100 bg-white shadow-sm">
       {/* Top User Profile Header */}
       <div className="flex items-center gap-3 px-5 pt-6 pb-4">
         <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-[#e8dccd] text-[#1c1917]">
@@ -65,7 +67,7 @@ export default function DashboardSidebar({ title, links, user }) {
       </div>
 
       {/* Navigation Links */}
-      <nav className="flex gap-1 overflow-x-auto px-3 pb-4 md:flex-col">
+      <nav className="flex flex-1 flex-col gap-1 overflow-y-auto px-3 pb-4">
         {links.map(([href, label]) => {
           const Icon = getIcon(label);
           const active = pathname === href;
@@ -73,6 +75,7 @@ export default function DashboardSidebar({ title, links, user }) {
             <Link
               key={href}
               href={href}
+              onClick={onNavigate}
               className={`flex items-center gap-3 rounded-full px-4 py-2.5 text-sm font-medium whitespace-nowrap transition ${
                 active
                   ? "bg-orange-500 text-white shadow-sm"
@@ -100,8 +103,8 @@ export default function DashboardSidebar({ title, links, user }) {
         )}
       </nav>
 
-      {/* Bottom Dark Wave Promo Card (Desktop) */}
-      <div className="relative mt-auto hidden bg-[#0c0a09] px-4 pt-9 pb-6 text-center text-white md:block">
+      {/* Bottom Dark Wave Promo Card */}
+      <div className="relative mt-auto bg-[#0c0a09] px-4 pt-9 pb-6 text-center text-white">
         <svg
           viewBox="0 0 300 40"
           className="absolute inset-x-0 -top-1 w-full fill-white"
@@ -119,6 +122,65 @@ export default function DashboardSidebar({ title, links, user }) {
           <span className="text-orange-400">Favorite Restaurants!</span>
         </p>
       </div>
-    </aside>
+    </div>
+  );
+}
+
+export default function DashboardSidebar({ title, links, user }) {
+  const pathname = usePathname();
+  const [drawerOpen, setDrawerOpen] = useState(false);
+
+  return (
+    <>
+      {/* Mobile Left Menu Button Bar */}
+      <div className="flex items-center gap-3 md:hidden">
+        <button
+          type="button"
+          onClick={() => setDrawerOpen(true)}
+          aria-label="Open dashboard menu"
+          className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-orange-200 bg-white px-4 py-2 text-sm font-semibold text-[#1c1917] shadow-sm transition hover:bg-orange-50"
+        >
+          <Menu size={18} className="text-orange-500" />
+          <span>Menu</span>
+        </button>
+      </div>
+
+      {/* Mobile Slide-In Left Drawer */}
+      {drawerOpen && (
+        <div className="fixed inset-0 z-50 flex md:hidden">
+          <div
+            className="fixed inset-0 bg-black/50 backdrop-blur-[1px]"
+            onClick={() => setDrawerOpen(false)}
+          />
+          <div className="relative z-10 flex h-full w-72 max-w-[82vw] flex-col p-3">
+            <button
+              type="button"
+              onClick={() => setDrawerOpen(false)}
+              aria-label="Close dashboard menu"
+              className="absolute top-6 right-6 z-20 flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-orange-100 text-[#1c1917] hover:bg-orange-200"
+            >
+              <X size={16} />
+            </button>
+            <SidebarContent
+              title={title}
+              links={links}
+              user={user}
+              pathname={pathname}
+              onNavigate={() => setDrawerOpen(false)}
+            />
+          </div>
+        </div>
+      )}
+
+      {/* Desktop Fixed Left Sidebar */}
+      <aside className="hidden md:block">
+        <SidebarContent
+          title={title}
+          links={links}
+          user={user}
+          pathname={pathname}
+        />
+      </aside>
+    </>
   );
 }
