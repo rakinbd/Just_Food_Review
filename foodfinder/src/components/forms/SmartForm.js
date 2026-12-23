@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { Eye, EyeOff } from "lucide-react";
 import { useAction } from "@/hooks/useAction";
 import ImageInput from "./ImageInput";
 import LocationPicker from "./LocationPicker";
@@ -14,6 +15,7 @@ export default function SmartForm({ fields, url, method = "POST", initial = {}, 
       [name, initial[name] ?? (f.type === "select" ? f.options[0]?.value ?? "" : EMPTY[f.type] ?? "")])),
   );
   const [values, setValues] = useState(blank);
+  const [showPasswords, setShowPasswords] = useState({});
   const { run, pending } = useAction();
   const set = (name, value) => setValues((current) => ({ ...current, [name]: value }));
 
@@ -47,6 +49,26 @@ export default function SmartForm({ fields, url, method = "POST", initial = {}, 
         </fieldset>
       );
     const shared = { ...attrs, className: "field", value: values[name], onChange: (e) => set(name, e.target.value) };
+    if (type === "password") {
+      const visible = Boolean(showPasswords[name]);
+      return (
+        <label className="label">
+          {label}
+          <span className="relative block">
+            <input {...shared} type={visible ? "text" : "password"} className="field pr-10" />
+            <button
+              type="button"
+              aria-label={visible ? "Hide password" : "Show password"}
+              onClick={() => setShowPasswords((p) => ({ ...p, [name]: !p[name] }))}
+              className="absolute top-1/2 right-3 -translate-y-1/2 cursor-pointer text-stone-500 transition hover:text-orange-600"
+            >
+              {visible ? <EyeOff size={18} /> : <Eye size={18} />}
+            </button>
+          </span>
+          {hint && <span className="mt-1 block text-xs font-normal text-stone-500">{hint}</span>}
+        </label>
+      );
+    }
     return (
       <label className="label">
         {label}
