@@ -5,8 +5,6 @@ const LINKS = [
   ["/reviewer/profile", "Overview"],
   ["/explore", "Explore Restaurants"],
   ["/leaderboard", "Leaderboard"],
-  ["/reviewer/reviews", "My Reviews"],
-  ["/reviewer/wishlist", "My Wishlist"],
   ["/reviewer/add-restaurant", "Add a New Restaurant"],
   ["/reviewer/submissions", "My Restaurant Submission"],
   ["/reviewer/edit-profile", "Edit Profile"],

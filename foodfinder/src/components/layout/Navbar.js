@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import ActionButton from "@/components/common/ActionButton";
 
-const LINKS = [["/", "Home"], ["/reviews", "Reviews"], ["/about", "About"], ["/contact", "Contact"]];
+const LINKS = [["/", "Home"], ["/#leaderboard", "Top List"], ["/register", "Review"]];
 const HOME = {
   reviewer: ["/reviewer/profile", "/reviewer/notifications"],
   owner: ["/owner/dashboard", "/owner/notifications"],
