@@ -15,6 +15,7 @@ const HOME = {
 export default function Navbar({ user, unread }) {
   const pathname = usePathname();
   const showLandingLinks = !user && pathname === "/";
+  const showHomeBtn = !user && (pathname === "/login" || pathname === "/register");
 
   const links = LINKS.map(([href, label]) => (
     <Link
@@ -72,6 +73,15 @@ export default function Navbar({ user, unread }) {
           <nav className="hidden items-center gap-7 rounded-full border border-white/10 bg-white/[0.03] px-6 py-3 lg:flex">
             {links}
           </nav>
+        )}
+
+        {showHomeBtn && (
+          <Link
+            href="/"
+            className="rounded-full border border-white/15 bg-white/[0.04] px-4 py-1.5 text-xs font-medium text-white whitespace-nowrap transition hover:border-orange-400 hover:text-orange-400 sm:text-sm"
+          >
+            Home
+          </Link>
         )}
 
         <div className="ml-auto flex items-center gap-2">
