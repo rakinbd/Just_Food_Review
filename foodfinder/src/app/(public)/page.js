@@ -41,17 +41,6 @@ export default async function HomePage() {
               Discover Great <span className="text-orange-500">Food.</span><br />Share Your <span className="text-orange-500">Experience.</span>
             </h1>
             <p className="mt-4 max-w-xl text-base leading-7 text-stone-300 sm:text-lg">Find the best restaurants, explore delicious dishes, and read honest reviews from real food lovers.</p>
-            <form action="/explore" className="mt-6 flex max-w-2xl flex-col gap-2 rounded-full bg-white p-2 shadow-[0_12px_50px_rgba(0,0,0,.4)] sm:flex-row sm:items-center">
-              <label className="flex min-w-0 flex-1 items-center gap-3 px-3 text-stone-800">
-                <Search size={18} className="shrink-0" />
-                <input name="q" aria-label="Restaurant or food" placeholder="Search for restaurant or dish..." className="min-w-0 flex-1 py-2 text-sm outline-none" />
-              </label>
-              <label className="flex items-center gap-2 border-stone-200 px-3 text-stone-800 sm:border-l">
-                <MapPin size={18} className="shrink-0" />
-                <input name="location" aria-label="Area or city" placeholder="Area or city" className="w-full py-2 text-sm outline-none sm:w-28" />
-              </label>
-              <button className="inline-flex items-center justify-center gap-2 rounded-full bg-orange-600 px-6 py-3 text-sm font-bold text-white transition hover:bg-orange-500"><Search size={17} /> Search</button>
-            </form>
           </div>
           <div className="relative hidden min-h-[350px] items-center justify-center lg:flex">
             <div className="absolute h-64 w-64 rounded-full bg-orange-500/20 blur-[90px]" />
@@ -76,30 +65,6 @@ export default async function HomePage() {
           ))}
         </div>
         <div className="h-2 bg-gradient-to-r from-orange-700 via-orange-400 to-orange-700 [clip-path:polygon(0_0,14%_70%,28%_100%,43%_65%,60%_60%,74%_100%,90%_35%,100%_0,100%_100%,0_100%)]" />
-      </section>
-
-      <section className="container-page pt-7 sm:pt-8">
-        <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
-          <div>
-            <h2 className="text-3xl text-white sm:text-4xl">Popular Restaurants</h2>
-            <p className="mt-1 text-sm text-stone-400">Top picks from your community</p>
-          </div>
-          <Link href="/explore" className="inline-flex items-center gap-2 rounded-full border border-orange-500/70 px-4 py-2 text-sm font-medium text-white transition hover:bg-orange-600">View all restaurants <ArrowRight size={16} /></Link>
-        </div>
-        {popularRestaurants.length ? (
-          <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-            {popularRestaurants.map((restaurant) => (
-              <Link key={restaurant._id} href={`/restaurants/${restaurant.slug}`} className="group flex min-w-0 items-center gap-3 rounded-2xl border border-stone-200 bg-stone-50 p-2 text-ink transition hover:-translate-y-1 hover:border-orange-400 hover:shadow-[0_12px_28px_rgba(249,115,22,.15)]">
-                <SmartImage src={restaurant.coverImage} alt={restaurant.name} sizes="120px" className="h-24 w-24 shrink-0 rounded-xl object-cover" />
-                <span className="min-w-0 py-1">
-                  <strong className="block truncate text-sm group-hover:text-orange-700">{restaurant.name}</strong>
-                  <span className="mt-1 flex items-center gap-1 text-xs"><Star size={14} className="fill-amber-400 text-amber-500" /> {restaurant.avgRating?.toFixed(1) || "New"} <span className="text-stone-500">({restaurant.reviewCount || 0} reviews)</span></span>
-                  <span className="mt-1 flex items-center gap-1 truncate text-xs text-stone-600"><MapPin size={13} /> {restaurant.city || restaurant.area || "Find on map"}</span>
-                </span>
-              </Link>
-            ))}
-          </div>
-        ) : <RestaurantGrid items={[]} empty="Restaurants will appear here as they join" />}
       </section>
 
       <section className="container-page mt-8">
