@@ -4,6 +4,7 @@ import { requirePageUser } from "@/lib/auth";
 const LINKS = [
   ["/reviewer/profile", "Overview"],
   ["/explore", "Explore Restaurants"],
+  ["/leaderboard", "Leaderboard"],
   ["/reviewer/add-restaurant", "Add Your Own Restaurant"],
   ["/reviewer/submissions", "My Restaurant Submissions"],
   ["/reviewer/reviews", "My reviews"],

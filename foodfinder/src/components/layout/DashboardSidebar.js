@@ -15,6 +15,7 @@ import {
   Settings,
   Star,
   Store,
+  Trophy,
   Users,
   User,
   Utensils,
@@ -25,6 +26,7 @@ import ActionButton from "@/components/common/ActionButton";
 function getIcon(label) {
   const key = label.toLowerCase();
   if (key.includes("activity")) return Activity;
+  if (key.includes("leaderboard")) return Trophy;
   if (key.includes("overview") || key.includes("dashboard")) return LayoutGrid;
   if (key.includes("add your own")) return PlusCircle;
   if (key.includes("submission")) return Store;
