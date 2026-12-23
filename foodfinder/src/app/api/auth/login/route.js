@@ -9,5 +9,5 @@ export const POST = route({ schema: loginSchema }, async ({ body }) => {
   await rateLimit(`login:${(body.identifier || body.email).toLowerCase()}`, 8, 900);
   const user = await authenticate(body);
   await createSession(user);
-  return { redirect: { admin: "/admin/dashboard", owner: "/owner/dashboard", reviewer: "/reviewer/profile" }[user.role] };
+  return { redirect: { admin: "/admin/dashboard", owner: "/owner/dashboard", reviewer: "/explore" }[user.role] };
 });

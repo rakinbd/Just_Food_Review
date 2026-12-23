@@ -2,11 +2,8 @@ import DashboardShell from "@/components/layout/DashboardShell";
 import { requirePageUser } from "@/lib/auth";
 
 const LINKS = [
-  ["/reviewer/profile", "Overview"],
   ["/explore", "Explore Restaurants"],
   ["/leaderboard", "Leaderboard"],
-  ["/reviewer/add-restaurant", "Add a New Restaurant"],
-  ["/reviewer/submissions", "My Restaurant Submission"],
   ["/reviewer/edit-profile", "Edit Profile"],
 ];
 
