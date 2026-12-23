@@ -12,6 +12,7 @@ export default function SmartImage({ src, alt, className = "", sizes = "(max-wid
       sizes={cloudinary ? sizes : undefined}
       alt={alt}
       loading={eager ? "eager" : "lazy"}
+      decoding={eager ? "sync" : "async"}
       className={`object-cover ${className}`}
     />
   );

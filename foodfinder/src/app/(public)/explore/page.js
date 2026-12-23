@@ -7,6 +7,7 @@ import { connectDB } from "@/lib/mongodb";
 import { searchRestaurants } from "@/services/restaurant.service";
 
 export const metadata = { title: "Explore Restaurants" };
+export const revalidate = 60;
 
 const TABS = [
   { key: "", label: "All Restaurants", Icon: LayoutGrid },

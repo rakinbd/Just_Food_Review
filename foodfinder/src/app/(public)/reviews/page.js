@@ -2,6 +2,7 @@ import { ArrowRight, CheckCircle2, MousePointerClick, Search, ShieldCheck, Star,
 import BackButton from "@/components/common/BackButton";
 
 export const metadata = { title: "Reviews - Just Food Review" };
+export const revalidate = 300;
 
 export default function ReviewsPage() {
   return (

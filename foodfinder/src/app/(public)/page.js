@@ -9,23 +9,10 @@ import { connectDB } from "@/lib/mongodb";
 import * as restaurants from "@/services/restaurant.service";
 import { plain } from "@/utils";
 
+export const revalidate = 300;
+
 export default async function HomePage() {
-  let featured = [], topRated = [], mostReviewed = [], recent = [];
-  try {
-    await connectDB();
-    [featured, topRated, mostReviewed, recent] = await Promise.all([
-      restaurants.featuredRestaurants(),
-      restaurants.topRatedRestaurants(3),
-      restaurants.mostReviewedRestaurants(3),
-      restaurants.recentRestaurants(3),
-    ]);
-  } catch (err) {
-    console.error("HomePage DB load skipped:", err?.message || err);
-  }
-  const heroImage = [...featured, ...topRated, ...recent].find((r) => r.coverImage)?.coverImage;
-  const popularRestaurants = plain([...featured, ...topRated, ...mostReviewed, ...recent])
-    .filter((restaurant, index, list) => list.findIndex((item) => String(item._id) === String(restaurant._id)) === index)
-    .slice(0, 4);
+  const heroImage = null;
 
   return (
     <div className="overflow-hidden bg-[#080706] text-white">

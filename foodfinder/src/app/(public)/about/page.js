@@ -3,6 +3,7 @@ import { MapPin, Star, Users, Heart } from "lucide-react";
 import BackButton from "@/components/common/BackButton";
 
 export const metadata = { title: "About Just Food Review" };
+export const revalidate = 300;
 
 const FEATURES = [
   {
