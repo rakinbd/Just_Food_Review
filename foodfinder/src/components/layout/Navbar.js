@@ -1,9 +1,8 @@
 "use client";
 
-import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Bell, Menu, X } from "lucide-react";
+import { Bell } from "lucide-react";
 import ActionButton from "@/components/common/ActionButton";
 
 const LINKS = [["/", "Home"], ["/reviews", "Reviews"], ["/about", "About"], ["/contact", "Contact"]];
@@ -14,16 +13,13 @@ const HOME = {
 };
 
 export default function Navbar({ user, unread }) {
-  const [open, setOpen] = useState(false);
   const pathname = usePathname();
-  // Show Home / Reviews / About / Contact only on the public landing page when logged out
   const showLandingLinks = !user && pathname === "/";
 
   const links = LINKS.map(([href, label]) => (
     <Link
       key={href}
       href={href}
-      onClick={() => setOpen(false)}
       className={`text-sm ${pathname === href ? "font-semibold text-orange-400" : "text-stone-200 hover:text-orange-300"}`}
     >
       {label}
@@ -34,8 +30,7 @@ export default function Navbar({ user, unread }) {
     <>
       <Link
         href={HOME[user.role][0]}
-        onClick={() => setOpen(false)}
-        className="rounded-full border border-stone-600 bg-transparent px-4 py-2 text-sm font-medium text-white transition hover:bg-white/10"
+        className="rounded-full border border-stone-600 bg-transparent px-3 py-1.5 text-xs font-medium text-white whitespace-nowrap transition hover:bg-white/10 sm:px-4 sm:py-2 sm:text-sm"
       >
         {user.role === "reviewer" ? "My account" : "Dashboard"}
       </Link>
@@ -43,7 +38,7 @@ export default function Navbar({ user, unread }) {
         url="/api/auth/logout"
         method="POST"
         success="Logged out"
-        className="rounded-full bg-orange-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-orange-500"
+        className="rounded-full bg-orange-600 px-3 py-1.5 text-xs font-semibold text-white whitespace-nowrap transition hover:bg-orange-500 sm:px-4 sm:py-2 sm:text-sm"
       >
         Log out
       </ActionButton>
@@ -52,15 +47,13 @@ export default function Navbar({ user, unread }) {
     <>
       <Link
         href="/login"
-        onClick={() => setOpen(false)}
-        className="btn-secondary rounded-full border-stone-600 bg-transparent text-white hover:bg-white/10 hover:text-white"
+        className="rounded-full border border-stone-600 bg-transparent px-3.5 py-1.5 text-xs font-medium text-white whitespace-nowrap transition hover:bg-white/10 sm:px-4 sm:py-2 sm:text-sm"
       >
         Log in
       </Link>
       <Link
         href="/register"
-        onClick={() => setOpen(false)}
-        className="btn-primary rounded-full bg-orange-600 hover:bg-orange-500"
+        className="rounded-full bg-orange-600 px-3.5 py-1.5 text-xs font-semibold text-white whitespace-nowrap transition hover:bg-orange-500 sm:px-4 sm:py-2 sm:text-sm"
       >
         Sign up
       </Link>
@@ -69,10 +62,10 @@ export default function Navbar({ user, unread }) {
 
   return (
     <header className="sticky top-0 z-20 border-b border-white/10 bg-[#090806]/95 backdrop-blur">
-      <div className="container-page flex h-[68px] items-center gap-6">
+      <div className="container-page flex h-[64px] items-center gap-3 sm:h-[68px] sm:gap-6">
         <Link href="/" aria-label="Just Food Review home" className="shrink-0">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/logo.png" alt="Just Food Review" className="h-14 w-auto object-contain" />
+          <img src="/logo.png" alt="Just Food Review" className="h-11 w-auto object-contain sm:h-14" />
         </Link>
 
         {showLandingLinks && (
@@ -86,9 +79,9 @@ export default function Navbar({ user, unread }) {
             <Link
               href={HOME[user.role][1]}
               aria-label={`Notifications, ${unread} unread`}
-              className="relative p-2 text-white"
+              className="relative p-1.5 text-white sm:p-2"
             >
-              <Bell size={20} />
+              <Bell size={18} className="sm:h-5 sm:w-5" />
               {unread > 0 && (
                 <span className="absolute top-0 right-0 rounded-full bg-brand px-1.5 text-[10px] text-white">
                   {unread}
@@ -96,24 +89,9 @@ export default function Navbar({ user, unread }) {
               )}
             </Link>
           )}
-          <div className="hidden items-center gap-2 lg:flex">{account}</div>
-          <button
-            className="p-2 text-white lg:hidden"
-            aria-label="Menu"
-            aria-expanded={open}
-            onClick={() => setOpen(!open)}
-          >
-            {open ? <X /> : <Menu />}
-          </button>
+          <div className="flex items-center gap-2">{account}</div>
         </div>
       </div>
-
-      {open && (
-        <div className="container-page flex flex-col items-start gap-4 border-t border-white/10 py-4 lg:hidden">
-          {showLandingLinks && links}
-          <div className="flex gap-2">{account}</div>
-        </div>
-      )}
     </header>
   );
 }
