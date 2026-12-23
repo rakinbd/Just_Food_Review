@@ -7,6 +7,15 @@ import { useAction } from "@/hooks/useAction";
 import ImageInput from "@/components/forms/ImageInput";
 import StarInput from "./StarInput";
 
+const QUICK_TAGS = [
+  "Tasty",
+  "Budget Friendly",
+  "Clean",
+  "Slow Service",
+  "Good for Friends",
+  "Family Friendly",
+];
+
 export default function ReviewForm({ restaurantId, foods, review, onDone }) {
   const initialRatings = Object.fromEntries(
     (review?.foodRatings || []).filter((f) => f.food).map((f) => [f.food._id, f.rating])
@@ -14,6 +23,7 @@ export default function ReviewForm({ restaurantId, foods, review, onDone }) {
   const [form, setForm] = useState({
     rating: review?.rating || 0,
     body: review?.body || "",
+    tags: review?.tags || [],
     anonymous: Boolean(review?.anonymous),
     images: review?.images || [],
     foodsOrdered: review?.foodsOrdered?.map((f) => f._id) || [],
@@ -64,6 +74,34 @@ export default function ReviewForm({ restaurantId, foods, review, onDone }) {
           onChange={(e) => set("body", e.target.value)}
         />
       </label>
+
+      <div>
+        <span className="label mb-1.5 block">Quick Tags (optional)</span>
+        <div className="flex flex-wrap gap-2">
+          {QUICK_TAGS.map((tag) => {
+            const active = form.tags.includes(tag);
+            return (
+              <button
+                key={tag}
+                type="button"
+                onClick={() =>
+                  set(
+                    "tags",
+                    active ? form.tags.filter((t) => t !== tag) : [...form.tags, tag]
+                  )
+                }
+                className={`cursor-pointer rounded-full border px-3 py-1 text-xs font-semibold transition ${
+                  active
+                    ? "border-orange-500 bg-orange-500 text-white"
+                    : "border-stone-200 bg-white text-stone-600 hover:border-orange-300 hover:text-orange-600"
+                }`}
+              >
+                {tag}
+              </button>
+            );
+          })}
+        </div>
+      </div>
 
       <label className="flex cursor-pointer items-center gap-2.5 rounded-xl border border-orange-200 bg-orange-50/70 px-3.5 py-2.5 text-sm text-stone-700 transition hover:bg-orange-50">
         <input

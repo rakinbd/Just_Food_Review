@@ -8,6 +8,7 @@ const schema = new mongoose.Schema({
   rating: { type: Number, required: true, min: 1, max: 5 },
   title: { type: String, trim: true, maxlength: 120, default: "" },
   body: { type: String, required: true, trim: true, maxlength: 3000 },
+  tags: [String],
   anonymous: { type: Boolean, default: false },
   images: [String],
   foodRatings: [{ _id: false, food: { type: ObjectId, ref: "Food" }, rating: { type: Number, min: 1, max: 5 } }],

@@ -24,7 +24,9 @@ export default function RestaurantCard({ restaurant: r }) {
           {r.distance != null && <span> · {(r.distance / 1000).toFixed(1)} km</span>}
         </p>
         <div className="mt-3 flex flex-wrap gap-1">
-          <span className={`chip ${open ? "bg-green-100 text-green-800" : ""}`}>{open ? "Open now" : "Closed"}</span>
+          <span className={`chip font-semibold ${open ? "bg-green-100 text-green-800" : "bg-red-50 text-red-700"}`}>
+            {open ? `Open Now${r.closingTime ? ` · Closes ${r.closingTime}` : ""}` : `Closed${r.openingTime ? ` · Opens ${r.openingTime}` : ""}`}
+          </span>
           {r.categories?.slice(0, 3).map((c) => <span key={c._id} className="chip">{c.name}</span>)}
         </div>
       </div>

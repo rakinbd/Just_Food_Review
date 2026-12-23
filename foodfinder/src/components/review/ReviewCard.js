@@ -55,6 +55,19 @@ export default function ReviewCard({ review, viewer, foods = [], showRestaurant 
 
       <p className="mt-2 text-sm whitespace-pre-line text-stone-700">{review.body}</p>
 
+      {review.tags?.length > 0 && (
+        <div className="mt-2.5 flex flex-wrap gap-1.5">
+          {review.tags.map((tag) => (
+            <span
+              key={tag}
+              className="rounded-full border border-orange-200 bg-orange-50 px-2.5 py-0.5 text-[11px] font-semibold text-orange-700"
+            >
+              {tag}
+            </span>
+          ))}
+        </div>
+      )}
+
       {review.images?.length > 0 && (
         <div className="mt-3 flex flex-wrap gap-2">
           {review.images.map((src) => (
