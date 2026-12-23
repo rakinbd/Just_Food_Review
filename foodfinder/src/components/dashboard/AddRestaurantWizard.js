@@ -9,7 +9,7 @@ import ImageInput from "@/components/forms/ImageInput";
 const COUNTRY_CODES = ["+880", "+91", "+1", "+44", "+971"];
 
 export default function AddRestaurantWizard({ user, categories = [] }) {
-  const [step, setStep] = useState(1); // 1: Phone OTP, 2: Form, 3: Preview, 4: Done
+  const [step, setStep] = useState(2); // 2: Form, 3: Preview, 4: Done
   const [countryCode, setCountryCode] = useState("+880");
   const [rawPhone, setRawPhone] = useState("");
   const [otpSent, setOtpSent] = useState(false);
@@ -160,19 +160,19 @@ export default function AddRestaurantWizard({ user, categories = [] }) {
           <Store size={28} className="text-orange-500" /> Add Your Own Restaurant
         </h1>
         <p className="mt-1 text-sm text-stone-600">
-          Verify your phone number and submit your restaurant details for Admin review.
+          Submit your restaurant details for Admin review and approval.
         </p>
       </div>
 
       {/* Stepper */}
       <div className="flex flex-wrap gap-2 text-xs font-semibold">
-        {["1. Phone Verification", "2. Restaurant Details", "3. Preview & Submit"].map((label, i) => (
+        {["1. Restaurant Details", "2. Preview & Submit"].map((label, i) => (
           <span
             key={label}
             className={`rounded-full px-4 py-1.5 ${
-              step === i + 1
+              step === i + 2
                 ? "bg-orange-500 text-white"
-                : step > i + 1
+                : step > i + 2
                   ? "bg-green-100 text-green-800"
                   : "bg-white text-stone-500 border border-orange-100"
             }`}
@@ -282,9 +282,10 @@ export default function AddRestaurantWizard({ user, categories = [] }) {
           }}
           className="space-y-6 rounded-3xl border border-orange-100 bg-white p-6 shadow-sm sm:p-8"
         >
-          <div className="flex items-center gap-2 rounded-xl bg-green-50 px-3.5 py-2 text-xs font-semibold text-green-800">
-            <ShieldCheck size={16} /> Verified phone: {verifiedPhone}
-          </div>
+          <label className="label">
+              Contact Phone Number
+              <input className="field" required placeholder="+8801712345678" value={verifiedPhone} onChange={(e) => setVerifiedPhone(e.target.value)} />
+            </label>
 
           <div className="grid gap-4 sm:grid-cols-2">
             <label className="label">

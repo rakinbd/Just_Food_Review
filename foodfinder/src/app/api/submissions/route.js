@@ -49,12 +49,6 @@ export const GET = route({ roles: ["reviewer", "owner", "admin"] }, async ({ use
 });
 
 export const POST = route({ roles: ["reviewer", "owner", "admin"], schema: submissionSchema }, async ({ user, body }) => {
-  const phoneToken = (await cookies()).get("jfr_phone_verified")?.value;
-  const verified = await verifyToken(phoneToken, "phone-verified");
-  if (!verified || verified.sub !== String(user.id)) {
-    throw new AppError("Please verify your phone number with OTP before submitting.", 403);
-  }
-
   let catIds = body.categories;
   if (!catIds.length) {
     const firstCat = await Category.findOne().select("_id").lean();
@@ -77,9 +71,9 @@ export const POST = route({ roles: ["reviewer", "owner", "admin"], schema: submi
     city: body.city,
     area: body.area,
     location: { type: "Point", coordinates: [body.longitude, body.latitude] },
-    phone: verified.phone || body.phone,
-    verifiedPhone: verified.phone || body.phone,
-    phoneVerified: true,
+    phone: body.phone,
+    verifiedPhone: body.phone,
+    phoneVerified: false,
     altPhone: body.altPhone,
     email: body.email,
     openingTime: body.openingTime,
