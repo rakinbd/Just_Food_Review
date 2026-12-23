@@ -68,7 +68,7 @@ export default async function DashboardShell({ title, links, children }) {
       </svg>
 
       {/* Main Content */}
-      <div className="container-page relative z-10 grid gap-6 pt-8 pb-20 md:grid-cols-[240px_1fr] md:items-start">
+      <div className="container-page relative grid gap-6 pt-8 pb-20 md:grid-cols-[240px_1fr] md:items-start">
         <DashboardSidebar title={title} links={links} user={user} />
         <div className="min-w-0">{children}</div>
       </div>

@@ -145,32 +145,35 @@ export default function DashboardSidebar({ title, links, user }) {
         </button>
       </div>
 
-      {/* Mobile Slide-In Left Drawer */}
-      {drawerOpen && (
-        <div className="fixed inset-0 z-50 flex md:hidden">
-          <div
-            className="fixed inset-0 bg-black/50 backdrop-blur-[1px]"
+      {/* Mobile Slide-In Left Drawer (always mounted for smooth slide animation) */}
+      <div
+        className={`fixed inset-0 z-[100] md:hidden ${drawerOpen ? "pointer-events-auto" : "pointer-events-none"}`}
+        aria-hidden={!drawerOpen}
+      >
+        <div
+          onClick={() => setDrawerOpen(false)}
+          className={`fixed inset-0 bg-black/50 backdrop-blur-[1px] transition-opacity duration-300 ${drawerOpen ? "opacity-100" : "opacity-0"}`}
+        />
+        <div
+          className={`fixed top-0 bottom-0 left-0 z-[101] flex h-[100dvh] w-72 max-w-[82vw] flex-col p-2.5 transition-transform duration-300 ease-out ${drawerOpen ? "translate-x-0" : "-translate-x-full"}`}
+        >
+          <button
+            type="button"
             onClick={() => setDrawerOpen(false)}
+            aria-label="Close dashboard menu"
+            className="absolute top-5 right-5 z-[102] flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-orange-100 text-[#1c1917] shadow-sm hover:bg-orange-200"
+          >
+            <X size={16} />
+          </button>
+          <SidebarContent
+            title={title}
+            links={links}
+            user={user}
+            pathname={pathname}
+            onNavigate={() => setDrawerOpen(false)}
           />
-          <div className="relative z-10 flex h-full w-72 max-w-[82vw] flex-col p-3">
-            <button
-              type="button"
-              onClick={() => setDrawerOpen(false)}
-              aria-label="Close dashboard menu"
-              className="absolute top-6 right-6 z-20 flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-orange-100 text-[#1c1917] hover:bg-orange-200"
-            >
-              <X size={16} />
-            </button>
-            <SidebarContent
-              title={title}
-              links={links}
-              user={user}
-              pathname={pathname}
-              onNavigate={() => setDrawerOpen(false)}
-            />
-          </div>
         </div>
-      )}
+      </div>
 
       {/* Desktop Fixed Left Sidebar */}
       <aside className="hidden md:block">
