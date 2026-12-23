@@ -171,7 +171,7 @@ export default function AuthForm({ mode, initialRole = "reviewer", ownerOnly = f
         { name: "password", label: "Password", type: "password", required: true, minLength: 1, autoComplete: "new-password" },
       ]
     : [
-        { name: "identifier", label: "Username or Email", type: "text", required: true, autoComplete: "username" },
+        { name: "identifier", label: "Username", type: "text", required: true, autoComplete: "username" },
         { name: "password", label: "Password", type: "password", required: true, minLength: 1, autoComplete: "current-password" },
       ];
 
