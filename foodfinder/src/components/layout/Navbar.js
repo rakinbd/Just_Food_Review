@@ -2,7 +2,6 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Bell } from "lucide-react";
 import ActionButton from "@/components/common/ActionButton";
 
 const LINKS = [["/", "Home"], ["/reviews", "Reviews"], ["/about", "About"], ["/contact", "Contact"]];
@@ -85,20 +84,6 @@ export default function Navbar({ user, unread }) {
         )}
 
         <div className="ml-auto flex items-center gap-2">
-          {user && (
-            <Link
-              href={HOME[user.role][1]}
-              aria-label={`Notifications, ${unread} unread`}
-              className="relative p-1.5 text-white sm:p-2"
-            >
-              <Bell size={18} className="sm:h-5 sm:w-5" />
-              {unread > 0 && (
-                <span className="absolute top-0 right-0 rounded-full bg-brand px-1.5 text-[10px] text-white">
-                  {unread}
-                </span>
-              )}
-            </Link>
-          )}
           <div className="flex items-center gap-2">{account}</div>
         </div>
       </div>

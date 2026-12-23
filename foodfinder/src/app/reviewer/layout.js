@@ -4,12 +4,12 @@ import { requirePageUser } from "@/lib/auth";
 const LINKS = [
   ["/reviewer/profile", "Overview"],
   ["/explore", "Explore Restaurants"],
-  ["/reviewer/reviews", "My reviews"],
-  ["/reviewer/wishlist", "My wishlist"],
-  ["/reviewer/add-restaurant", "Add Your Own Restaurant"],
-  ["/reviewer/submissions", "My Restaurant Submissions"],
   ["/leaderboard", "Leaderboard"],
-  ["/reviewer/edit-profile", "Edit profile"],
+  ["/reviewer/reviews", "My Reviews"],
+  ["/reviewer/wishlist", "My Wishlist"],
+  ["/reviewer/add-restaurant", "Add a New Restaurant"],
+  ["/reviewer/submissions", "My Restaurant Submission"],
+  ["/reviewer/edit-profile", "Edit Profile"],
 ];
 
 export default async function Layout({ children }) {
