@@ -62,7 +62,7 @@ export const reviewSchema = z.object({
   restaurant: id,
   rating,
   title: z.string().trim().max(120).default(""),
-  body: text(10, 3000),
+  body: text(1, 3000),
   anonymous: z.boolean().default(false),
   images: images(5),
   foodsOrdered: z.array(id).max(20).default([]),

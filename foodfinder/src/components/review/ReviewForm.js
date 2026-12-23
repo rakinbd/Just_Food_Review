@@ -57,7 +57,7 @@ export default function ReviewForm({ restaurantId, foods, review, onDone }) {
           className="field"
           rows={4}
           required
-          minLength={10}
+          minLength={1}
           maxLength={3000}
           placeholder="Share your honest experience about the food, price, and service..."
           value={form.body}
