@@ -144,9 +144,10 @@ export default async function HomePage({ searchParams }) {
                   const st = podiumStyles[idx];
                   const PodiumIcon = st.Icon;
                   return (
-                    <article
+                    <Link
                       key={r._id}
-                      className={`relative overflow-hidden rounded-3xl border-2 bg-white shadow-md transition hover:-translate-y-1 ${st.border}`}
+                      href={`/restaurants/${r.slug}`}
+                      className={`group relative block overflow-hidden rounded-3xl border-2 bg-white shadow-md transition hover:-translate-y-1 ${st.border}`}
                     >
                       <div className="relative h-44 w-full bg-orange-50">
                         {r.coverImage ? (
@@ -164,7 +165,7 @@ export default async function HomePage({ searchParams }) {
 
                       <div className="space-y-2 p-5">
                         <div className="flex items-start justify-between gap-2">
-                          <h3 className="font-serif text-xl font-bold text-[#1c1917]">{r.name}</h3>
+                          <h3 className="font-serif text-xl font-bold text-[#1c1917] group-hover:text-orange-600">{r.name}</h3>
                           <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-amber-50 px-2.5 py-1 text-xs font-bold text-amber-700">
                             <Star size={13} className="fill-amber-400 text-amber-500" />
                             {r.avgRating ? Number(r.avgRating).toFixed(1) : "0.0"}
@@ -178,15 +179,12 @@ export default async function HomePage({ searchParams }) {
                           <span className="text-xs text-stone-500">
                             {r.reviewCount || 0} review{r.reviewCount === 1 ? "" : "s"}
                           </span>
-                          <Link
-                            href={`/restaurants/${r.slug}`}
-                            className="rounded-full bg-orange-600 px-4 py-1.5 text-xs font-semibold text-white transition hover:bg-orange-500"
-                          >
+                          <span className="rounded-full bg-orange-600 px-4 py-1.5 text-xs font-semibold text-white transition group-hover:bg-orange-500">
                             View Details
-                          </Link>
+                          </span>
                         </div>
                       </div>
-                    </article>
+                    </Link>
                   );
                 })}
               </div>
@@ -195,9 +193,10 @@ export default async function HomePage({ searchParams }) {
               {rest.length > 0 && (
                 <div className="mt-8 space-y-3">
                   {rest.map((r, i) => (
-                    <article
+                    <Link
                       key={r._id}
-                      className="flex flex-wrap items-center gap-4 rounded-2xl border border-orange-100 bg-white p-4 shadow-sm transition hover:border-orange-300"
+                      href={`/restaurants/${r.slug}`}
+                      className="group flex flex-wrap items-center gap-4 rounded-2xl border border-orange-100 bg-white p-4 shadow-sm transition hover:border-orange-300"
                     >
                       <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-orange-50 text-sm font-bold text-orange-600">
                         #{i + 4}
@@ -213,7 +212,7 @@ export default async function HomePage({ searchParams }) {
                         )}
                       </div>
                       <div className="min-w-0 flex-1">
-                        <h3 className="truncate font-serif text-lg font-bold text-[#1c1917]">{r.name}</h3>
+                        <h3 className="truncate font-serif text-lg font-bold text-[#1c1917] group-hover:text-orange-600">{r.name}</h3>
                         <p className="flex items-center gap-1 truncate text-xs text-stone-600">
                           <MapPin size={12} className="text-orange-500" />
                           {r.area || r.address || r.city}
@@ -232,14 +231,11 @@ export default async function HomePage({ searchParams }) {
                             {r.reviewCount || 0} review{r.reviewCount === 1 ? "" : "s"}
                           </p>
                         </div>
-                        <Link
-                          href={`/restaurants/${r.slug}`}
-                          className="rounded-full border border-orange-300 px-4 py-1.5 text-xs font-semibold text-orange-600 transition hover:bg-orange-50"
-                        >
+                        <span className="rounded-full border border-orange-300 px-4 py-1.5 text-xs font-semibold text-orange-600 transition group-hover:bg-orange-50">
                           View Details
-                        </Link>
+                        </span>
                       </div>
-                    </article>
+                    </Link>
                   ))}
                 </div>
               )}
